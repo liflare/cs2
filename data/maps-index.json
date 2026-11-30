@@ -1,11 +1,56 @@
 [
-  { "id": "mirage",   "name": "Mirage",   "thumb": "images/maps/mirage.jpg" },
-  { "id": "inferno",  "name": "Inferno",  "thumb": "images/maps/inferno.svg" },
-  { "id": "ancient",  "name": "Ancient",  "thumb": "images/maps/ancient.svg" },
-  { "id": "anubis",   "name": "Anubis",   "thumb": "images/maps/anubis.png" },
-  { "id": "vertigo",  "name": "Vertigo",  "thumb": "images/maps/vertigo.svg" },
-  { "id": "nuke",     "name": "Nuke",     "thumb": "images/maps/nuke.svg" },
-  { "id": "overpass", "name": "Overpass", "thumb": "images/maps/overpass.svg" },
-  { "id": "dust2",    "name": "Dust II",  "thumb": "images/maps/dust2.svg" },
-  { "id": "cache",    "name": "Cache",  "thumb": "images/maps/cache.png" }
+  { 
+    "id": "mirage",   
+    "name": "Mirage",   
+    "thumb": "images/maps/mirage.jpg",   
+    "cover": "images/maps/mirage-cover.jpg" 
+  },
+  { 
+    "id": "inferno",  
+    "name": "Inferno",  
+    "thumb": "images/maps/inferno.svg",  
+    "cover": "images/maps/inferno-cover.jpg" 
+  },
+  { 
+    "id": "ancient",  
+    "name": "Ancient",  
+    "thumb": "images/maps/ancient.svg",  
+    "cover": "images/maps/ancient-cover.jpg" 
+  },
+  { 
+    "id": "anubis",   
+    "name": "Anubis",   
+    "thumb": "images/maps/anubis.png",   
+    "cover": "images/maps/anubis-cover.jpg" 
+  },
+  { 
+    "id": "vertigo",  
+    "name": "Vertigo",  
+    "thumb": "images/maps/vertigo.svg",
+    "cover": "images/maps/vertigo-cover.jpg"
+  },
+  { 
+    "id": "nuke",     
+    "name": "Nuke",     
+    "thumb": "images/maps/nuke.svg",
+    "cover": "images/maps/nuke-cover.jpg"
+  },
+  { 
+    "id": "overpass", 
+    "name": "Overpass", 
+    "thumb": "images/maps/overpass.svg",
+    "cover": "images/maps/overpass-cover.jpg"
+  },
+  { 
+    "id": "dust2",    
+    "name": "Dust II",  
+    "thumb": "images/maps/dust2.svg",
+    "cover": "images/maps/dust2-cover.jpg"
+  },
+  { 
+    "id": "cache",    
+    "name": "Cache",    
+    "thumb": "images/maps/cache.png",
+    "cover": "images/maps/cache-cover.jpg"
+  }
 ]

@@ -51,8 +51,8 @@
   ],
   "positionCoords": {
     "t_spawn": {
-      "x": 88,
-      "y": 35
+      "x": 95,
+      "y": 33
     },
     "palace": {
       "x": 68,
@@ -71,20 +71,20 @@
       "y": 55
     },
     "underpass": {
-      "x": 27,
-      "y": 66
+      "x": 24,
+      "y": 56
     },
     "apps": {
-      "x": 15,
-      "y": 48
+      "x": 13,
+      "y": 43
     },
     "b_site": {
       "x": 61,
       "y": 16
     },
     "catwalk": {
-      "x": 91,
-      "y": 33
+      "x": 98,
+      "y": 26
     },
     "top_mid": {
       "x": 74,
@@ -97,6 +97,16 @@
   },
   "_comment_lineups": "type must be one of: smoke, flash, molotov, he. video is an optional YouTube EMBED url (https://youtube.com). image is an optional path/URL to a screenshot. gif works the same as image.",
   "lineups": [
+    {
+      "id": "l134340",
+      "positionId": "a_site",
+      "type": "smoke",
+      "title": "раскид а",
+      "description": "смок по первой деревяхе, а молотов с w",
+      "video": "",
+      "image": "images/lineups/mirage_unsorted_1795875297856_4.png",
+      "image2": "images/lineups/mirage_unsorted_1795875297853_3.png"
+    },
     {
       "id": "l001",
       "positionId": "t_spawn",
@@ -401,8 +411,6 @@
     }
   ],
   "unsorted": [
-    "images/lineups/mirage_unsorted_1795875297856_4.png",
-    "images/lineups/mirage_unsorted_1795875297853_3.png",
     "images/lineups/mirage_unsorted_1795875297851_2.png",
     "images/lineups/mirage_unsorted_1795875297849_1.png",
     "images/lineups/mirage_unsorted_1795875297840_0.png",

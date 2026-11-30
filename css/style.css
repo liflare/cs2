@@ -1,13 +1,5 @@
 /* ============================================================
    CS2 CHEATSHEET — GLOBAL STYLES
-   ------------------------------------------------------------
-   Design language: "tactical operator HUD". Dark olive/black
-   base, condensed display type for headers (Rajdhani), clean
-   sans for body copy (Inter), monospace for tags/data (JetBrains
-   Mono) — the same trio you'd see labelling gear on a loadout
-   screen. Grenade types each get a signature colour so you can
-   scan a wall of lineups by colour alone, the way you'd scan
-   inventory icons in-game.
    ============================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
@@ -42,25 +34,30 @@
   --body: 'Inter', sans-serif;
 
   --shadow: 0 8px 24px rgba(0,0,0,.45);
+
+  /* --- переменные для кастомизации --- */
+  --custom-bg-color: #0c0e0c;
+  --custom-bg-image: linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+
+  /* ==========================================
+     НАСТРОЙКА ПРОЗРАЧНОСТИ КАРТИНОК (СТЕКЛО)
+     От 0.0 (невидимая) до 1.0 (непрозрачная)
+     ========================================== */
+  --glass-opacity: 0.09; 
 }
 
 *{ box-sizing: border-box; }
 
 html,body{
   margin:0; padding:0;
-  background: var(--bg);
+  background-color: var(--custom-bg-color);
+  background-image: var(--custom-bg-image);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   color: var(--text);
   font-family: var(--body);
   -webkit-font-smoothing: antialiased;
-}
-
-/* faint tactical grid painted over the background, ambient only */
-body{
-  background-image:
-    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
-  background-size: 28px 28px;
-  background-attachment: fixed;
 }
 
 a{ color: inherit; text-decoration: none; }
@@ -69,7 +66,6 @@ img{ max-width:100%; display:block; }
 
 ::selection{ background: var(--accent); color:#0c0e0c; }
 
-/* focus visibility -- keyboard users still need to see where they are */
 a:focus-visible, button:focus-visible, input:focus-visible{
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -180,48 +176,156 @@ h1,h2,h3{
 }
 .chip:hover{ border-color: var(--accent); color: var(--text); }
 
-/* ---------- map grid (home page) ---------- */
-.map-grid{
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 14px;
+/* ============================================================
+   HORIZONTAL MAP SLIDER (С эффектом матового стекла)
+   ============================================================ */
+
+.map-slider {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 20px;
+  padding: 20px calc(50% - 300px) 40px calc(50% - 300px);
+  scrollbar-width: none; 
+  cursor: grab;
+  margin-top: 20px;
 }
-.map-card{
+
+.map-slider::-webkit-scrollbar {
+  display: none; 
+}
+
+.map-slider.active {
+  cursor: grabbing;
+}
+
+.map-slide {
+  flex: 0 0 85%;
+  max-width: 600px;
+  scroll-snap-align: center;
   position: relative;
-  border: 1px solid var(--panel-border);
-  background: var(--panel);
-  border-radius: var(--radius-lg);
+  border-radius: 20px;
   overflow: hidden;
-  aspect-ratio: 4/3;
-  display:flex; flex-direction:column; justify-content:flex-end;
-  transition: transform .15s, border-color .15s;
+  height: 450px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
+  
+  /* --- ЭФФЕКТ СТЕКЛА --- */
+  background: rgba(255, 255, 255, 0.03); 
+  backdrop-filter: blur(10px); 
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1); 
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); 
 }
-.map-card:hover{ transform: translateY(-2px); border-color: var(--accent); }
-.map-card .thumb{
-  position:absolute; inset:0;
-  background-size: cover; background-position:center;
-  opacity: .55;
+
+.map-slide:hover {
+  transform: scale(1.02);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
+  background: rgba(255, 255, 255, 0.05); 
 }
-.map-card .card-body{
-  position: relative; z-index:1;
-  padding: 14px;
-  background: linear-gradient(to top, rgba(10,11,9,0.95) 20%, transparent);
+
+/* Сама картинка */
+.map-slide .slide-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.5s ease, opacity 0.3s ease;
+  z-index: 1;
+  
+  /* Берет прозрачность из переменной сверху */
+  opacity: var(--glass-opacity); 
 }
-.map-card h3{ font-size: 1.25rem; margin:0; text-transform: uppercase; }
-.map-card .meta{
-  font-family: var(--mono); font-size: .7rem;
-  color: var(--text-dim); margin-top: 4px;
+
+.map-slide:hover .slide-bg {
+  transform: scale(1.05);
+  opacity: 1; /* При наведении становится непрозрачной */
 }
-.map-card .status-tag{
-  position:absolute; top:10px; right:10px; z-index:2;
-  font-family: var(--mono); font-size: .62rem;
-  padding: 3px 8px; border-radius: 999px;
-  background: rgba(0,0,0,.55);
+
+/* Убираем черную подложку */
+.map-slide::after {
+  display: none;
+}
+
+.map-slide .slide-content {
+  position: relative;
+  z-index: 2;
+  padding: 30px;
+  background: linear-gradient(to top, rgba(12,14,12,0.8) 10%, transparent);
+  color: #fff;
+}
+
+.map-slide .slide-content h3 {
+  font-size: 2.5rem;
+  margin: 0;
+  font-family: var(--display);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.map-slide .slide-content .meta {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  margin-top: 8px;
+}
+
+.map-slide .status-tag {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 3;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(0,0,0,0.7);
   border: 1px solid var(--panel-border);
   color: var(--text-dim);
   text-transform: uppercase;
 }
-.map-card .status-tag[data-full="true"]{ color: var(--accent); border-color: var(--accent-dim); }
+
+.map-slide .status-tag[data-full="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Кнопки навигации (стрелочки) */
+.slider-nav-btn {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  color: var(--text);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+}
+
+.slider-nav-btn:hover {
+  background: var(--accent);
+  color: #000;
+  border-color: var(--accent);
+}
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+  .map-slide {
+    flex: 0 0 90%;
+    height: 350px;
+  }
+  .map-slide .slide-content h3 {
+    font-size: 2rem;
+  }
+}
 
 /* ---------- map page layout ---------- */
 .map-layout{
@@ -394,4 +498,29 @@ h1,h2,h3{
 footer.site-foot{
   text-align:center; color: var(--text-faint); font-family: var(--mono);
   font-size: .72rem; padding: 40px 0 10px;
+}
+
+/* --- Вкладки в панели (для theme.js) --- */
+.theme-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+.theme-tab {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: 0.2s;
+}
+.theme-tab[data-active="true"] {
+  background: var(--bg-raised);
+  color: var(--accent);
+  font-weight: bold;
 }

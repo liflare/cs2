@@ -1,33 +1,39 @@
 <!DOCTYPE html>
 <html lang="ru">
-<script src="js/auth.js"></script>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CS2 Cheatsheet — Карта</title>
 <link rel="stylesheet" href="css/style.css">
+<script src="js/auth.js"></script>
 <style>
-  .admin-toggle { background: #2ecc71; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-bottom: 10px; }
+  /* Все цвета привязаны к переменным, чтобы работала кастомизация */
+  .admin-toggle { background: var(--accent); color: #fff; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-bottom: 10px; transition: background 0.2s; }
   .admin-toggle[data-active="true"] { background: #e74c3c; }
-  .editor-form { background: #f8f9fa; border: 2px dashed #2ecc71; padding: 15px; border-radius: 8px; margin-top: 15px; display: none; color: #333; }
-  .editor-form input, .editor-form textarea { width: 100%; padding: 8px; margin: 6px 0 12px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+  .editor-form { background: var(--panel); border: 2px dashed var(--accent); padding: 15px; border-radius: 8px; margin-top: 15px; display: none; color: var(--text); }
+  .editor-form label { font-size: 12px; font-weight: bold; color: var(--text-dim); display: block; margin-top: 6px; }
+  .editor-form input, .editor-form textarea, .editor-form select { width: 100%; padding: 8px; margin: 4px 0 10px 0; border: 1px solid var(--panel-border); border-radius: 4px; box-sizing: border-box; font-family: inherit; background: var(--bg); color: var(--text); }
   
-  .multi-drop-zone { background: #ebf5fb; border: 2px dashed #3498db; padding: 20px; border-radius: 6px; text-align: center; color: #2980b9; font-weight: bold; cursor: pointer; margin-bottom: 15px; transition: 0.2s; }
-  .multi-drop-zone:hover { background: #d6eaf8; border-color: #2980b9; }
+  .multi-drop-zone { background: var(--bg-raised); border: 2px dashed var(--panel-border); padding: 18px; border-radius: 6px; text-align: center; color: var(--text-dim); font-weight: bold; cursor: pointer; margin-bottom: 12px; transition: 0.2s; }
+  .multi-drop-zone:hover { border-color: var(--accent); color: var(--text); }
 
-  .upload-grid { display: flex; gap: 10px; margin: 10px 0 15px 0; }
-  .file-drop-zone { flex: 1; height: 80px; border: 2px dashed #bdc3c7; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; color: #7f8c8d; cursor: pointer; background: #fff; overflow: hidden; position: relative; }
+  .upload-grid { display: flex; gap: 8px; margin: 8px 0 15px 0; }
+  .file-drop-zone { flex: 1; height: 75px; border: 2px dashed var(--panel-border); border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; color: var(--text-faint); background: var(--bg-raised); overflow: hidden; position: relative; }
   .file-drop-zone img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; }
   
-  .editor-form button { background: #2ecc71; color: white; border: none; padding: 10px; width: 100%; border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 10px; }
-  .radar-wrap[data-edit="true"] { cursor: crosshair; }
-  .temp-marker { background: #2ecc71 !important; animation: pulse 1s infinite; }
+  .editor-form button.save-btn { background: var(--accent); color: #0c0e0c; border: none; padding: 12px; width: 100%; border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 8px; font-size: 14px; }
+  .editor-form button.reset-btn { background: var(--panel-border); color: var(--text); border: none; padding: 8px; width: 100%; border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 6px; font-size: 12px; }
+  
+  .radar-wrap[data-edit="true"] { cursor: crosshair; outline: 2px dashed var(--accent); }
+  .radar-wrap[data-edit="true"] .pos-marker { cursor: grab !important; }
+  .radar-wrap[data-edit="true"] .pos-marker:active { cursor: grabbing !important; }
+  .temp-marker { background: var(--accent) !important; animation: pulse 1s infinite; }
 
-  /* Стили для галереи неотсортированных */
-  .unsorted-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px; margin-top: 20px; }
-  .unsorted-item { border-radius: 8px; overflow: hidden; border: 1px solid #333; background: #1a1a1a; }
-  .unsorted-item img { width: 100%; height: 160px; object-fit: cover; display: block; transition: transform 0.2s; }
-  .unsorted-item img:hover { transform: scale(1.03); }
+  .unsorted-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 15px; margin-top: 20px; }
+  .unsorted-item { border-radius: 8px; overflow: hidden; border: 1px solid var(--panel-border); background: var(--panel); position: relative; display: flex; flex-direction: column; }
+  .unsorted-item img { width: 100%; height: 150px; object-fit: cover; display: block; }
+  .unsorted-actions { padding: 8px; display: flex; gap: 6px; background: var(--bg-raised); }
+  .unsorted-actions button { flex: 1; border: none; border-radius: 4px; padding: 6px; font-size: 11px; font-weight: bold; cursor: pointer; color: #fff; }
 </style>
 </head>
 <body>
@@ -43,7 +49,7 @@
         <span class="eyebrow" id="map-eyebrow">Карта</span>
         <h1 id="map-title">Загрузка...</h1>
       </div>
-      <button class="admin-toggle" id="admin-btn" data-active="false">Включить конструктор точек</button>
+      <button class="admin-toggle" id="admin-btn" data-active="false">Включить редактор карты</button>
     </div>
 
     <div class="tabs">
@@ -52,47 +58,55 @@
       <button class="tab-btn" data-tab="unsorted">Неотсортированные <span id="unsorted-badge" style="opacity:0.7;"></span></button>
     </div>
 
-    <!-- ===================== LINEUPS TAB ===================== -->
     <section id="tab-lineups">
       <div class="map-layout">
         <div>
           <div class="radar-wrap" id="radar-wrap" data-edit="false">
-            <img class="radar-img" id="radar-img" alt="Схема карты">
+            <img class="radar-img" id="radar-img" alt="Схема карты" draggable="false">
           </div>
           <div class="position-list" id="position-list"></div>
 
           <div class="editor-form" id="editor-form">
-            <h3 style="margin-top:0; color:#27ae60;">📍 Конструктор раскидок и фото</h3>
-            <p style="font-size:13px; margin:0 0 10px 0; color:#7f8c8d;">Кликни на радар, чтобы задать маркер, и заполни поля:</p>
+            <h3 style="margin-top:0; color:var(--accent);">🛠️ Редактор точек и гранат</h3>
+            <p style="font-size:12px; margin:0 0 10px 0; color:var(--text-dim);">• <b>Перетащи мышкой</b> любую существующую точку на радаре, чтобы подвинуть её.<br>• Или <b>кликни в пустое место</b> радара, чтобы поставить новую точку.</p>
             
-            <label>Координаты точки:</label>
+            <label>Выберите позицию из списка или создайте новую:</label>
+            <select id="form-pos-select">
+              <option value="__new__">+ Создать новую позицию на карте</option>
+            </select>
+
+            <div id="new-pos-fields" style="display: none;">
+              <label>Название новой позиции (на русском, например: Б Ковры):</label>
+              <input type="text" id="form-pos-name" placeholder="Б Ковры">
+              <input type="hidden" id="form-pos-id">
+            </div>
+
+            <label>Координаты на радаре (X / Y):</label>
             <div style="display:flex; gap:10px;">
               <input type="text" id="form-x" placeholder="X" readonly>
               <input type="text" id="form-y" placeholder="Y" readonly>
             </div>
 
-            <label>ID позиции (английскими, например: b_apps):</label>
-            <input type="text" id="form-pos-id" placeholder="b_apps">
-
-            <label>Название позиции на русском (например: Б Ковры):</label>
-            <input type="text" id="form-pos-name" placeholder="Б Ковры">
-
-            <label>ID раскидки (уникальный, например: l0105):</label>
-            <input type="text" id="form-lineup-id" placeholder="l0105">
-
-            <label>Тип гранаты (smoke / flash / molotov / he):</label>
-            <input type="text" id="form-type" placeholder="smoke">
+            <label>Тип гранаты:</label>
+            <select id="form-type">
+              <option value="smoke">💨 Дым (Smoke)</option>
+              <option value="flash">⚡ Флешка (Flash)</option>
+              <option value="molotov">🔥 Молотов (Molotov)</option>
+              <option value="he">💥 Осколочная (HE)</option>
+            </select>
 
             <label>Название раскидки (Заголовок):</label>
-            <input type="text" id="form-title" placeholder="Смок глубокий в ковры">
+            <input type="text" id="form-title" placeholder="Например: Смок в окно с Т-спавна">
 
-            <label>Описание (как бросать):</label>
-            <textarea id="form-desc" rows="2" placeholder="Встать в угол, прицел на угол крыши, jump-throw..."></textarea>
+            <label>Описание (как встать, куда целиться, как кидать):</label>
+            <textarea id="form-desc" rows="3" placeholder="Встать в угол у мусорки, прицел на кончик антенны, jump-throw..."></textarea>
 
-            <label>Загрузка скриншотов (Оптом до 4 шт.):</label>
+            <input type="hidden" id="form-lineup-id">
+
+            <label>Скриншоты (до 4 шт.):</label>
             <div class="multi-drop-zone" id="multi-drop-zone">
-              📂 Кликни, чтобы выбрать до 4 фото<br>
-              <span style="font-size: 12px; font-weight: normal; color: #566573;">(или перетащи их сюда мышкой из папки)</span>
+              📂 Кликни или перетащи сюда фото с компьютера<br>
+              <span style="font-size: 11px; font-weight: normal; color: var(--text-faint);">(или нажми «В раскидку» на фото во вкладке Неотсортированные)</span>
               <input type="file" id="multi-file-input" accept="image/*" multiple style="display:none;">
             </div>
 
@@ -103,7 +117,8 @@
               <div class="file-drop-zone" id="drop-zone-4" data-index="4"><span>Фото 4</span></div>
             </div>
 
-            <button id="gen-btn">Сохранить раскидку и фото на диск</button>
+            <button class="save-btn" id="gen-btn">💾 Сохранить на сайт</button>
+            <button class="reset-btn" id="reset-form-btn" type="button">Очистить форму / Новая раскидка</button>
           </div>
         </div>
 
@@ -129,25 +144,24 @@
       </div>
     </section>
 
-    <!-- ===================== STRATEGIES TAB ===================== -->
     <section id="tab-strategies" style="display:none;">
       <div id="strategy-list"></div>
     </section>
 
-    <!-- ===================== UNSORTED TAB ===================== -->
     <section id="tab-unsorted" style="display:none;">
-      <div class="multi-drop-zone" id="unsorted-drop-zone" style="padding: 35px; font-size: 16px;">
-        📥 Перетащи сюда сразу ВСЕ скриншоты пачкой (хоть 50 штук!)<br>
-        <span style="font-size: 13px; font-weight: normal; color: #566573;">Или кликни сюда, выдели нужные файлы в папке через Ctrl+A и нажми «Открыть»</span>
+      <div class="multi-drop-zone" id="unsorted-drop-zone" style="padding: 30px; font-size: 15px;">
+        📥 Перетащи сюда сразу ВСЕ скриншоты пачкой<br>
+        <span style="font-size: 12px; font-weight: normal; color: var(--text-faint);">Нажми на кнопку «➕ В раскидку» под нужным фото, чтобы сразу привязать его к позиции на карте</span>
         <input type="file" id="unsorted-file-input" accept="image/*" multiple style="display:none;">
       </div>
-      <div id="unsorted-status" style="text-align: center; font-weight: bold; margin: 10px 0; color: #2ecc71;"></div>
+      <div id="unsorted-status" style="text-align: center; font-weight: bold; margin: 10px 0; color: var(--accent);"></div>
       <div class="unsorted-grid" id="unsorted-grid"></div>
     </section>
   </main>
 
   <footer class="site-foot">Личный инструмент для тренировок · не связан с Valve</footer>
-  <script src="https://cloudflare.com"></script>
+  
   <script src="js/map.js"></script>
+  <script src="js/theme.js"></script>
 </body>
 </html>
