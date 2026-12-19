@@ -1,9 +1,33 @@
 {
   "id": "inferno",
   "name": "Inferno",
-  "radarImage": "images/maps/inferno.svg",
+  "radarImage": "images/maps/inferno.png",
   "_comment": "Template stub -- copy the pattern from mirage.json to flesh this map out with more positions, lineups and strategies.",
   "positions": [
+    {
+      "id": "ctspawn_54",
+      "name": "ct spawn"
+    },
+    {
+      "id": "cenondmid_11",
+      "name": "cenond mid"
+    },
+    {
+      "id": "midtsite_58",
+      "name": "MID T SITE"
+    },
+    {
+      "id": "tstoronaasite_52",
+      "name": "Т СТОРОНА, А SITE"
+    },
+    {
+      "id": "tstoronab_70",
+      "name": "Т СТОРОНА Б"
+    },
+    {
+      "id": "bsitetstorona_81",
+      "name": "b site т сторона"
+    },
     {
       "id": "t_spawn",
       "name": "T Spawn"
@@ -27,27 +51,234 @@
   ],
   "positionCoords": {
     "t_spawn": {
-      "x": 50,
-      "y": 90
+      "x": 11,
+      "y": 27
     },
     "banana": {
-      "x": 72,
-      "y": 55
+      "x": 57,
+      "y": 33
     },
     "apps": {
-      "x": 30,
-      "y": 50
+      "x": 21,
+      "y": 49
     },
     "a_site": {
-      "x": 78,
-      "y": 20
+      "x": 46,
+      "y": 69
     },
     "b_site": {
+      "x": 49,
+      "y": 24
+    },
+    "bsitetstorona_81": {
       "x": 20,
       "y": 20
+    },
+    "tstoronab_70": {
+      "x": 50,
+      "y": 40
+    },
+    "tstoronaasite_52": {
+      "x": 38,
+      "y": 79
+    },
+    "midtsite_58": {
+      "x": 64,
+      "y": 71
+    },
+    "cenondmid_11": {
+      "x": 37,
+      "y": 86
+    },
+    "ctspawn_54": {
+      "x": 89,
+      "y": 38
     }
   },
   "lineups": [
+    {
+      "id": "l843410",
+      "positionId": "b_site",
+      "type": "flash",
+      "title": "ф",
+      "description": "",
+      "video": "",
+      "image": "images/lineups/inferno_unsorted_1797609313712_7.png"
+    },
+    {
+      "id": "l298679",
+      "positionId": "banana",
+      "type": "he",
+      "title": "хае моли и сок",
+      "description": "",
+      "video": "",
+      "image": "images/lineups/inferno_unsorted_1797609313717_11.png",
+      "image2": "images/lineups/inferno_unsorted_1797609313716_10.png",
+      "image3": "images/lineups/inferno_unsorted_1797609313713_8.png",
+      "image4": "images/lineups/inferno_unsorted_1797609313715_9.png"
+    },
+    {
+      "id": "l998436",
+      "positionId": "b_site",
+      "type": "smoke",
+      "title": "смок и флеш",
+      "description": "",
+      "video": "",
+      "image": "images/lineups/inferno_unsorted_1797609313722_15.png",
+      "image2": "images/lineups/inferno_unsorted_1797609313724_16.png",
+      "image3": "images/lineups/inferno_unsorted_1797609313726_17.png",
+      "image4": "images/lineups/inferno_unsorted_1797609313728_18.png"
+    },
+    {
+      "id": "l881916",
+      "positionId": "midtsite_58",
+      "type": "smoke",
+      "title": "тип смок в арку",
+      "description": "",
+      "video": "",
+      "image": "images/lineups/inferno_unsorted_1797609313734_22.png",
+      "image2": "images/lineups/inferno_unsorted_1797609313732_21.png",
+      "image3": "images/lineups/inferno_unsorted_1797609313730_20.png"
+    },
+    {
+      "id": "l597077",
+      "positionId": "ctspawn_54",
+      "type": "smoke",
+      "title": "смок куда то в рампу",
+      "description": "",
+      "video": "",
+      "image": "images/lineups/inferno_unsorted_1797609313738_24.png",
+      "image2": "images/lineups/inferno_unsorted_1797609313736_23.png"
+    },
+    {
+      "id": "l572631",
+      "positionId": "ctspawn_54",
+      "type": "smoke",
+      "title": "ct spawn smokes",
+      "description": "",
+      "video": ""
+    },
+    {
+      "id": "l354472",
+      "positionId": "b_site",
+      "type": "flash",
+      "title": "флеш банан",
+      "description": "",
+      "video": "",
+      "image": "images/lineups/inferno_unsorted_1797609313742_26.png",
+      "image2": "images/lineups/inferno_unsorted_1797609313740_25.png",
+      "image3": "images/lineups/inferno_unsorted_1797609313720_13.png",
+      "image4": "images/lineups/inferno_unsorted_1797609313718_12.png"
+    },
+    {
+      "id": "l201486",
+      "positionId": "cenondmid_11",
+      "type": "smoke",
+      "title": "лонг смок",
+      "description": "",
+      "video": "",
+      "image": "images/lineups/inferno_unsorted_1797633060433_0.png",
+      "image2": "images/lineups/inferno_unsorted_1797609313761_37.png",
+      "image3": "images/lineups/inferno_unsorted_1797609313759_36.png"
+    },
+    {
+      "id": "l144117",
+      "positionId": "cenondmid_11",
+      "type": "smoke",
+      "title": "смок лонг",
+      "description": "",
+      "video": "",
+      "image": "images/lineups/inferno_unsorted_1797609313751_32.png",
+      "image2": "images/lineups/inferno_unsorted_1797609313753_33.png",
+      "image3": "images/lineups/inferno_unsorted_1797609313755_34.png",
+      "image4": "images/lineups/inferno_unsorted_1797609313757_35.png"
+    },
+    {
+      "id": "l994224",
+      "positionId": "midtsite_58",
+      "type": "smoke",
+      "title": "мид флеш",
+      "description": "",
+      "video": "",
+      "image": "images/lineups/inferno_unsorted_1797609313763_39.png"
+    },
+    {
+      "id": "l926791",
+      "positionId": "a_site",
+      "type": "smoke",
+      "title": "смок лонг",
+      "description": "",
+      "video": "",
+      "image": "images/lineups/inferno_unsorted_1797609313764_40.png",
+      "image2": "images/lineups/inferno_unsorted_1797609313764_40.png"
+    },
+    {
+      "id": "l805958",
+      "positionId": "tstoronaasite_52",
+      "type": "smoke",
+      "title": "РАСКИД А С БАЛКОНА",
+      "description": "НУ ХЗ НА ПИСТОЛЕТКЕ МБ НОРМ А ТАК ХЗ 3 АПСЫ ТИП",
+      "video": "",
+      "image": "images/lineups/inferno_l805958_1797630806022_1.png",
+      "image2": "images/lineups/inferno_l805958_1797630806025_2.png",
+      "image3": "images/lineups/inferno_l805958_1797630806027_3.png",
+      "image4": "images/lineups/inferno_l805958_1797630806028_4.png"
+    },
+    {
+      "id": "l520474",
+      "positionId": "a_site",
+      "type": "flash",
+      "title": "ФЛЕШКА",
+      "description": "ФЛЕШ НА ПИК МИДА",
+      "video": "",
+      "image": "images/lineups/inferno_unsorted_1797609313703_1.png"
+    },
+    {
+      "id": "l203283",
+      "positionId": "midtsite_58",
+      "type": "molotov",
+      "title": "молик шорт",
+      "description": "да",
+      "video": "",
+      "image": "images/lineups/inferno_unsorted_1797609313766_41.png",
+      "image2": "images/lineups/inferno_unsorted_1797609313767_42.png",
+      "image3": "images/lineups/inferno_unsorted_1797609313768_43.png"
+    },
+    {
+      "id": "l357559",
+      "positionId": "a_site",
+      "type": "smoke",
+      "title": "библиотека",
+      "description": "смок библия",
+      "video": "",
+      "image": "images/lineups/inferno_unsorted_1797609290339_1.png",
+      "image2": "images/lineups/inferno_unsorted_1797609290336_0.png",
+      "image3": "images/lineups/inferno_unsorted_1797609313729_19.png"
+    },
+    {
+      "id": "l633042",
+      "positionId": "tstoronaasite_52",
+      "type": "smoke",
+      "title": "раскид а",
+      "description": "первый смок для закрытия видимости с лонга и библиотеки второй смок балкон флеш с w",
+      "video": "",
+      "image": "images/lineups/inferno_unsorted_1797609313745_28.png",
+      "image2": "images/lineups/inferno_unsorted_1797609313746_29.png",
+      "image3": "images/lineups/inferno_unsorted_1797609313748_30.png",
+      "image4": "images/lineups/inferno_unsorted_1797609313749_31.png"
+    },
+    {
+      "id": "l032462",
+      "positionId": "tstoronab_70",
+      "type": "flash",
+      "title": "расскид b",
+      "description": "гранаты с одной позишн",
+      "video": "",
+      "image": "images/lineups/inferno_l032462_1797641983625_1.png",
+      "image2": "images/lineups/inferno_l032462_1797641983632_2.png",
+      "image3": "images/lineups/inferno_l032462_1797641983634_3.png",
+      "image4": "images/lineups/inferno_l032462_1797641983637_4.png"
+    },
     {
       "id": "inferno_l001",
       "positionId": "banana",
@@ -58,5 +289,25 @@
       "image": ""
     }
   ],
-  "strategies": []
+  "strategies": [],
+  "unsorted": [
+    "images/lineups/inferno_unsorted_1797645105778_10.png",
+    "images/lineups/inferno_unsorted_1797645105776_9.png",
+    "images/lineups/inferno_unsorted_1797645105775_8.png",
+    "images/lineups/inferno_unsorted_1797645105774_7.png",
+    "images/lineups/inferno_unsorted_1797645105772_6.png",
+    "images/lineups/inferno_unsorted_1797645105771_5.png",
+    "images/lineups/inferno_unsorted_1797645105770_4.png",
+    "images/lineups/inferno_unsorted_1797645105768_3.png",
+    "images/lineups/inferno_unsorted_1797645105767_2.png",
+    "images/lineups/inferno_unsorted_1797645105765_1.png",
+    "images/lineups/inferno_unsorted_1797645105762_0.png",
+    "images/lineups/inferno_unsorted_1797642644554_0.png",
+    "images/lineups/inferno_unsorted_1797642024682_0.png",
+    "images/lineups/inferno_unsorted_1797641580628_0.png",
+    "images/lineups/inferno_unsorted_1797641522641_0.png",
+    "images/lineups/inferno_unsorted_1797640790983_0.png",
+    "images/lineups/inferno_unsorted_1797609313711_6.png",
+    "images/lineups/inferno_unsorted_1797609313700_0.png"
+  ]
 }

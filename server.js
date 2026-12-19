@@ -148,4 +148,35 @@ app.post('/api/delete-unsorted', (req, res) => {
   }
 });
 
+// 5. Смена обложки (превью) карты на главном экране
+app.post('/api/update-cover', (req, res) => {
+  const { mapId, imageBase64 } = req.body;
+  const indexPath = path.join(__dirname, 'data', 'maps-index.json');
+
+  if (!fs.existsSync(indexPath)) return res.status(404).json({ error: 'Файл maps-index.json не найден' });
+  if (!imageBase64) return res.status(400).json({ error: 'Картинка не передана' });
+
+  try {
+    const mapsDir = path.join(__dirname, 'images', 'maps');
+    if (!fs.existsSync(mapsDir)) fs.mkdirSync(mapsDir, { recursive: true });
+
+    const base64Data = imageBase64.replace(/^data:image\/\w+;base64,/, "");
+    const fileName = `${mapId}-cover.jpg`;
+    fs.writeFileSync(path.join(mapsDir, fileName), base64Data, 'base64');
+
+    // Обновляем путь в maps-index.json (добавляем ?v=время, чтобы браузер сразу обновил кэш)
+    let indexData = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
+    const mapEntry = indexData.find(m => m.id === mapId);
+    if (mapEntry) {
+      mapEntry.cover = `images/maps/${fileName}?v=${Date.now()}`;
+      fs.writeFileSync(indexPath, JSON.stringify(indexData, null, 2), 'utf8');
+    }
+
+    res.json({ success: true, newCover: mapEntry ? mapEntry.cover : `images/maps/${fileName}` });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+
 app.listen(PORT, () => console.log(`\n🚀 Полный визуальный редактор запущен на http://localhost:${PORT}`));

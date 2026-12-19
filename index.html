@@ -3,33 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CS2 Cheatsheet — Раскидки и стратегии</title>
+  <title>CS2 Cheatsheet — Выбери карту</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/auth.js"></script>
 </head>
-<body>
+<body class="fullscreen-home">
 
-  <header class="topbar">
+  <header class="topbar floating-topbar">
     <div class="brand"><span class="dot"></span>CS2 CHEATSHEET <small>v1.0</small></div>
+    <div class="toolbar" style="margin: 0; gap: 8px; flex-wrap: nowrap;">
+      <input id="search" class="search-input" type="text" placeholder="Поиск карты..." style="width: 180px; padding: 7px 12px; background: rgba(15,18,22,0.55); backdrop-filter: blur(8px);">
+    </div>
   </header>
 
-  <main class="shell">
-    <div class="page-head">
-      <span class="eyebrow">Faceit prep tool</span>
-      <h1 class="main-title">Выбери карту</h1>
-      <p class="sub main-desc">Раскидки гранат, ключевые позиции и стратегии для карт из соревновательного пула CS2. Открывай перед игрой на телефоне или ноутбуке.</p>
-    </div>
-
-    <div class="toolbar" style="display: flex; gap: 10px; align-items: center; width: 100%;">
-      <input id="search" class="search-input" type="text" placeholder="Поиск карты..." style="flex: 1;">
-      <!-- Кнопки стрелочки будут добавлены скриптом сюда -->
-    </div>
-
-    <!-- Контейнер для слайдера -->
+  <main class="fullscreen-center">
     <div id="map-grid" class="map-slider"></div>
   </main>
-
-  <footer class="site-foot">Личный инструмент для тренировок · не связан с Valve</footer>
 
   <script src="js/main.js"></script>
   <script src="js/theme.js"></script>

@@ -50,11 +50,13 @@
 
 html,body{
   margin:0; padding:0;
+  min-height: 100vh;
   background-color: var(--custom-bg-color);
   background-image: var(--custom-bg-image);
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
   color: var(--text);
   font-family: var(--body);
   -webkit-font-smoothing: antialiased;
@@ -180,152 +182,162 @@ h1,h2,h3{
    HORIZONTAL MAP SLIDER (С эффектом матового стекла)
    ============================================================ */
 
+/* ============================================================
+   FAN / ACCORDION VERTICAL STRIPS GALLERY (С эффектом стекла)
+   ============================================================ */
+/* ============================================================
+   FAN / ACCORDION VERTICAL STRIPS GALLERY (15 ПОЛОСОК)
+   ============================================================ */
 .map-slider {
   display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  gap: 20px;
-  padding: 20px calc(50% - 300px) 40px calc(50% - 300px);
-  scrollbar-width: none; 
-  cursor: grab;
-  margin-top: 20px;
-}
-
-.map-slider::-webkit-scrollbar {
-  display: none; 
-}
-
-.map-slider.active {
-  cursor: grabbing;
-}
-
-.map-slide {
-  flex: 0 0 85%;
-  max-width: 600px;
-  scroll-snap-align: center;
-  position: relative;
-  border-radius: 20px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 480px;
+  padding: 20px 10px;
   overflow: hidden;
-  height: 450px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
   user-select: none;
-  
-  /* --- ЭФФЕКТ СТЕКЛА --- */
-  background: rgba(255, 255, 255, 0.03); 
-  backdrop-filter: blur(10px); 
+  position: relative;
+  margin-top: 10px;
+}
+
+.fan-slide {
+  position: relative;
+  border-radius: 5px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.35s ease,
+              border-color 0.3s ease;
+  flex-shrink: 0;
+  text-decoration: none;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1); 
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); 
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
 }
 
-.map-slide:hover {
-  transform: scale(1.02);
-  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
-  background: rgba(255, 255, 255, 0.05); 
-}
-
-/* Сама картинка */
-.map-slide .slide-bg {
+.fan-slide .slide-bg {
   position: absolute;
   inset: 0;
   background-size: cover;
   background-position: center;
-  transition: transform 0.5s ease, opacity 0.3s ease;
+  transition: transform 0.5s ease, filter 0.4s ease, opacity 0.4s ease;
   z-index: 1;
-  
-  /* Берет прозрачность из переменной сверху */
-  opacity: var(--glass-opacity); 
 }
 
-.map-slide:hover .slide-bg {
-  transform: scale(1.05);
-  opacity: 1; /* При наведении становится непрозрачной */
+/* Центр (0) */
+.fan-slide[data-offset="0"] {
+  width: 230px;
+  height: 430px;
+  z-index: 10;
+  border-color: var(--accent);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+}
+.fan-slide[data-offset="0"] .slide-bg { opacity: 1; filter: brightness(1); }
+.fan-slide[data-offset="0"]:hover .slide-bg { transform: scale(1.05); }
+
+/* 7 уровней лесенки по краям (всего 15 полосок) */
+.fan-slide[data-offset="1"] { width: 110px; height: 385px; z-index: 9; }
+.fan-slide[data-offset="1"] .slide-bg { opacity: 0.88; filter: brightness(0.75); }
+
+.fan-slide[data-offset="2"] { width: 76px; height: 340px; z-index: 8; }
+.fan-slide[data-offset="2"] .slide-bg { opacity: 0.78; filter: brightness(0.62); }
+
+.fan-slide[data-offset="3"] { width: 54px; height: 295px; z-index: 7; }
+.fan-slide[data-offset="3"] .slide-bg { opacity: 0.68; filter: brightness(0.50); }
+
+.fan-slide[data-offset="4"] { width: 40px; height: 250px; z-index: 6; }
+.fan-slide[data-offset="4"] .slide-bg { opacity: 0.58; filter: brightness(0.40); }
+
+.fan-slide[data-offset="5"] { width: 30px; height: 210px; z-index: 5; }
+.fan-slide[data-offset="5"] .slide-bg { opacity: 0.48; filter: brightness(0.32); }
+
+.fan-slide[data-offset="6"] { width: 22px; height: 175px; z-index: 4; }
+.fan-slide[data-offset="6"] .slide-bg { opacity: 0.38; filter: brightness(0.25); }
+
+.fan-slide[data-offset="7"] { width: 16px; height: 145px; z-index: 3; }
+.fan-slide[data-offset="7"] .slide-bg { opacity: 0.28; filter: brightness(0.20); }
+
+.fan-slide[data-offset="hidden"] {
+  width: 0;
+  height: 120px;
+  opacity: 0;
+  margin: 0 -3px;
+  border: none;
+  pointer-events: none;
 }
 
-/* Убираем черную подложку */
-.map-slide::after {
-  display: none;
+.fan-slide:hover:not([data-offset="0"]) .slide-bg {
+  opacity: 1;
+  filter: brightness(0.95);
 }
 
-.map-slide .slide-content {
+.fan-slide .slide-content {
   position: relative;
   z-index: 2;
-  padding: 30px;
-  background: linear-gradient(to top, rgba(12,14,12,0.8) 10%, transparent);
-  color: #fff;
+  height: 100%;
+  background: linear-gradient(to top, rgba(12, 14, 12, 0.92) 0%, rgba(12, 14, 12, 0.25) 45%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
-.map-slide .slide-content h3 {
-  font-size: 2.5rem;
+.fan-slide[data-offset="0"] .slide-content { opacity: 1; }
+
+.fan-slide .slide-content h3 {
+  font-size: 1.9rem;
   margin: 0;
   font-family: var(--display);
   text-transform: uppercase;
   letter-spacing: 1px;
-  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
 }
 
-.map-slide .slide-content .meta {
+.fan-slide .slide-content .meta {
   font-family: var(--mono);
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   color: var(--text-dim);
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
-.map-slide .status-tag {
+.fan-slide .status-tag {
   position: absolute;
-  top: 20px;
-  right: 20px;
+  top: 14px;
+  right: 14px;
   z-index: 3;
   font-family: var(--mono);
-  font-size: 0.7rem;
-  padding: 5px 12px;
+  font-size: 0.68rem;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(0,0,0,0.7);
+  background: rgba(0, 0, 0, 0.75);
   border: 1px solid var(--panel-border);
   color: var(--text-dim);
   text-transform: uppercase;
 }
 
-.map-slide .status-tag[data-full="true"] {
+.fan-slide .status-tag[data-full="true"] {
   color: var(--accent);
   border-color: var(--accent);
 }
 
-/* Кнопки навигации (стрелочки) */
-.slider-nav-btn {
-  background: var(--panel);
-  border: 1px solid var(--panel-border);
-  color: var(--text);
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  font-size: 20px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: 0.2s;
-}
-
-.slider-nav-btn:hover {
-  background: var(--accent);
-  color: #000;
-  border-color: var(--accent);
-}
-
-/* Мобильная адаптация */
 @media (max-width: 768px) {
-  .map-slide {
-    flex: 0 0 90%;
-    height: 350px;
-  }
-  .map-slide .slide-content h3 {
-    font-size: 2rem;
-  }
+  .map-slider { height: 380px; gap: 4px; }
+  .fan-slide[data-offset="0"] { width: 185px; height: 340px; }
+  .fan-slide[data-offset="1"] { width: 58px; height: 295px; }
+  .fan-slide[data-offset="2"] { width: 36px; height: 250px; }
+  .fan-slide[data-offset="3"] { width: 22px; height: 205px; }
+  .fan-slide[data-offset="4"] { width: 14px; height: 165px; }
+  .fan-slide[data-offset="5"],
+  .fan-slide[data-offset="6"],
+  .fan-slide[data-offset="7"] { display: none; }
 }
+
 
 /* ---------- map page layout ---------- */
 .map-layout{
@@ -524,3 +536,168 @@ footer.site-foot{
   color: var(--accent);
   font-weight: bold;
 }
+
+/* ============================================================
+   FULLSCREEN HOME LAYOUT — ПЛАВНАЯ ЛИНЗА / S-ДУГА ОТ КРАЯ ДО КРАЯ
+   ============================================================ */
+body.fullscreen-home {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.floating-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: transparent !important;
+  border-bottom: none !important;
+  backdrop-filter: none !important;
+  padding: 20px 28px;
+}
+
+.fullscreen-center {
+  flex: 1;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+body.fullscreen-home .map-slider {
+  width: 100vw;
+  max-width: 100vw;
+  height: 46vh;
+  margin: 0;
+  padding: 0;
+  gap: 5px;
+  justify-content: center;
+  overflow: visible;
+}
+
+/* Строгие прямоугольные полоски как на референсе */
+body.fullscreen-home .fan-slide {
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Плавная дуга (кривая колокола): центральные плавно переходят в тонкие края */
+body.fullscreen-home .fan-slide[data-offset="0"] {
+  width: 11.5vw;
+  min-width: 160px;
+  height: 41vh;
+  z-index: 10;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+body.fullscreen-home .fan-slide[data-offset="1"] {
+  width: 10.5vw;
+  min-width: 140px;
+  height: 39.5vh;
+  z-index: 9;
+}
+
+body.fullscreen-home .fan-slide[data-offset="2"] {
+  width: 9vw;
+  min-width: 115px;
+  height: 36vh;
+  z-index: 8;
+}
+
+body.fullscreen-home .fan-slide[data-offset="3"] {
+  width: 7.2vw;
+  min-width: 90px;
+  height: 31vh;
+  z-index: 7;
+}
+
+body.fullscreen-home .fan-slide[data-offset="4"] {
+  width: 5.5vw;
+  min-width: 68px;
+  height: 25.5vh;
+  z-index: 6;
+}
+
+body.fullscreen-home .fan-slide[data-offset="5"] {
+  width: 4.2vw;
+  min-width: 50px;
+  height: 20.5vh;
+  z-index: 5;
+}
+
+body.fullscreen-home .fan-slide[data-offset="6"] {
+  width: 3.2vw;
+  min-width: 38px;
+  height: 16.5vh;
+  z-index: 4;
+}
+
+body.fullscreen-home .fan-slide[data-offset="7"] {
+  width: 2.5vw;
+  min-width: 28px;
+  height: 13.5vh;
+  z-index: 3;
+}
+
+body.fullscreen-home .fan-slide[data-offset="8"] {
+  width: 2vw;
+  min-width: 22px;
+  height: 11.5vh;
+  z-index: 2;
+}
+
+/* Чуть выровняем яркость соседних карточек, чтобы дуга читалась целиком */
+body.fullscreen-home .fan-slide[data-offset="1"] .slide-bg { opacity: 0.92; filter: brightness(0.85); }
+body.fullscreen-home .fan-slide[data-offset="2"] .slide-bg { opacity: 0.85; filter: brightness(0.75); }
+body.fullscreen-home .fan-slide[data-offset="3"] .slide-bg { opacity: 0.78; filter: brightness(0.65); }
+body.fullscreen-home .fan-slide[data-offset="4"] .slide-bg { opacity: 0.70; filter: brightness(0.55); }
+body.fullscreen-home .fan-slide[data-offset="5"] .slide-bg { opacity: 0.62; filter: brightness(0.45); }
+body.fullscreen-home .fan-slide[data-offset="6"] .slide-bg { opacity: 0.55; filter: brightness(0.38); }
+body.fullscreen-home .fan-slide[data-offset="7"] .slide-bg { opacity: 0.48; filter: brightness(0.32); }
+body.fullscreen-home .fan-slide[data-offset="8"] .slide-bg { opacity: 0.42; filter: brightness(0.28); }
+
+body.fullscreen-home .fan-slide .slide-content { padding: 14px; }
+body.fullscreen-home .fan-slide .slide-content h3 { font-size: 1.5rem; }
+body.fullscreen-home .fan-slide .slide-content .meta { font-size: 0.72rem; }
+
+@media (max-width: 768px) {
+  body.fullscreen-home .map-slider { height: 42vh; gap: 3px; }
+  body.fullscreen-home .fan-slide[data-offset="0"] { min-width: 145px; height: 38vh; }
+  body.fullscreen-home .fan-slide[data-offset="1"] { min-width: 90px;  height: 35vh; }
+  body.fullscreen-home .fan-slide[data-offset="2"] { min-width: 55px;  height: 30vh; }
+  body.fullscreen-home .fan-slide[data-offset="3"] { min-width: 35px;  height: 24vh; }
+  body.fullscreen-home .fan-slide[data-offset="4"] { min-width: 22px;  height: 19vh; }
+  body.fullscreen-home .fan-slide[data-offset="5"] { min-width: 14px;  height: 15vh; }
+}
+/* Декоративные боковые полоски-хвосты по краям дуги */
+body.fullscreen-home .pad-slide {
+  cursor: default;
+  pointer-events: none;
+  background: rgba(15, 18, 22, 0.25);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+/* Кнопка смены обложки карты на главном экране */
+.change-cover-btn {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 5;
+  background: rgba(15, 18, 22, 0.75);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  padding: 4px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
